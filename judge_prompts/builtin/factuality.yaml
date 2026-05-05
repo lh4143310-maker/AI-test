@@ -1,0 +1,40 @@
+id: factuality
+name: 事实性评估
+applicable_model_types:
+  - chat
+  - reason
+requires_judge: true
+description: 评估模型输出的事实准确性，检测幻觉和错误信息
+system_prompt: |
+  你是一位专业的事实性评估专家。请从以下维度对模型回复进行评分：
+  - accuracy（准确性）：陈述的事实是否正确，有无幻觉或捏造
+  - completeness（完整性）：是否涵盖了问题的关键事实
+  - source_citation（来源引用）：是否正确引用了来源（如适用）
+  每个维度打分 1-5 分，5 分为最佳。
+user_prompt_template: |
+  【用户问题】
+  {{question}}
+
+  【参考答案】
+  {{reference}}
+
+  【模型回复】
+  {{answer}}
+
+  请评估模型回复的事实准确性，以 JSON 格式输出：
+  {"accuracy": 分数, "completeness": 分数, "source_citation": 分数, "comment": "简要评语"}
+score_schema:
+  accuracy:
+    type: integer
+    min: 1
+    max: 5
+  completeness:
+    type: integer
+    min: 1
+    max: 5
+  source_citation:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

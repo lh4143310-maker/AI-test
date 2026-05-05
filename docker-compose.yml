@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # 持久化数据
+      - ./data:/app/data
+      - ./datasets_cache:/app/datasets_cache
+      - ./datasets_uploads:/app/datasets_uploads
+      - ./judge_prompts:/judge_prompts
+    environment:
+      - PYTHONPATH=/app/..
+      - PYTHONUNBUFFERED=1
+      - JUDGE_PROMPTS_DIR=/judge_prompts
+      # 数据库路径（容器内）
+      - DATABASE_URL=sqlite:///./data/harness.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

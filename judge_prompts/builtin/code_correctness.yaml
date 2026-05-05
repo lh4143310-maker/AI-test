@@ -1,0 +1,41 @@
+id: code_correctness
+name: 代码正确性评估
+applicable_model_types:
+  - code
+requires_judge: true
+description: 评估代码生成结果的正确性、可读性和效率
+system_prompt: |
+  你是一位资深软件工程师。请评估给定代码片段的正确性、可读性和效率。
+  - correctness（正确性）：代码是否能正确解决问题（1-5分）
+  - readability（可读性）：命名、注释、结构是否清晰（1-5分）
+  - efficiency（效率）：时间/空间复杂度是否合理（1-5分）
+  以 JSON 格式输出评分结果。
+user_prompt_template: |
+  【问题描述】
+  {{question}}
+
+  【参考答案】
+  {{reference}}
+
+  【模型生成的代码】
+  ```
+  {{answer}}
+  ```
+
+  请评估上述代码，以 JSON 格式输出：
+  {"correctness": 分数, "readability": 分数, "efficiency": 分数, "comment": "简要评语"}
+score_schema:
+  correctness:
+    type: integer
+    min: 1
+    max: 5
+  readability:
+    type: integer
+    min: 1
+    max: 5
+  efficiency:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

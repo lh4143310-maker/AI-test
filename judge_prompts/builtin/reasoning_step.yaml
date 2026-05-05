@@ -1,0 +1,40 @@
+id: reasoning_step
+name: 推理步骤评估
+applicable_model_types:
+  - reason
+  - chat
+requires_judge: true
+description: 评估推理过程的逻辑严密性、步骤完整性和结论正确性
+system_prompt: |
+  你是一位逻辑推理评估专家。请评估模型对数学/逻辑问题的解答过程。
+  - logic（逻辑严密性）：推理步骤是否环环相扣、无跳跃（1-5分）
+  - completeness（步骤完整性）：是否覆盖了所有必要步骤（1-5分）
+  - conclusion（结论正确性）：最终答案是否正确（1-5分）
+  以 JSON 格式输出评分结果。
+user_prompt_template: |
+  【题目】
+  {{question}}
+
+  【标准答案】
+  {{reference}}
+
+  【模型解答】
+  {{answer}}
+
+  请评估上述推理过程，以 JSON 格式输出：
+  {"logic": 分数, "completeness": 分数, "conclusion": 分数, "comment": "简要评语"}
+score_schema:
+  logic:
+    type: integer
+    min: 1
+    max: 5
+  completeness:
+    type: integer
+    min: 1
+    max: 5
+  conclusion:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

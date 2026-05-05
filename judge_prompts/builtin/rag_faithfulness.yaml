@@ -1,0 +1,40 @@
+id: rag_faithfulness
+name: RAG 忠实度评估
+applicable_model_types:
+  - chat
+  - reason
+requires_judge: true
+description: 评估 RAG 场景下模型回复是否忠实于检索到的上下文，有无编造信息
+system_prompt: |
+  你是一位 RAG 系统忠实度评估专家。请评估模型回复是否完全基于提供的上下文信息，没有编造或歪曲。
+  - faithfulness（忠实度）：回复是否完全基于提供的上下文，有无编造
+  - coverage（覆盖度）：回复是否充分覆盖了上下文中的相关信息
+  - hallucination（幻觉率）：回复中是否包含上下文未提及的信息
+  每个维度打分 1-5 分，5 分为最佳。faithfulness 和 coverage 越高越好，hallucination 越低越好（1=大量幻觉，5=无幻觉）。
+user_prompt_template: |
+  【用户问题】
+  {{question}}
+
+  【检索上下文】
+  {{reference}}
+
+  【模型回复】
+  {{answer}}
+
+  请评估模型回复对上下文的忠实程度，以 JSON 格式输出：
+  {"faithfulness": 分数, "coverage": 分数, "hallucination": 分数, "comment": "简要评语"}
+score_schema:
+  faithfulness:
+    type: integer
+    min: 1
+    max: 5
+  coverage:
+    type: integer
+    min: 1
+    max: 5
+  hallucination:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

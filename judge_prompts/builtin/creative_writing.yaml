@@ -1,0 +1,36 @@
+id: creative_writing
+name: 创意写作评估
+applicable_model_types:
+  - chat
+requires_judge: true
+description: 评估模型创意写作的原创性、文采和情感表达
+system_prompt: |
+  你是一位创意写作评估专家。请从以下维度对模型的创意写作进行评分：
+  - originality（原创性）：内容是否新颖独特，避免陈词滥调
+  - literary_quality（文采）：语言表达是否优美，修辞运用是否得当
+  - emotional_resonance（情感共鸣）：是否能打动读者，产生情感共鸣
+  每个维度打分 1-5 分，5 分为最佳。
+user_prompt_template: |
+  【写作要求】
+  {{question}}
+
+  【模型创作】
+  {{answer}}
+
+  请评估模型的创意写作质量，以 JSON 格式输出：
+  {"originality": 分数, "literary_quality": 分数, "emotional_resonance": 分数, "comment": "简要评语"}
+score_schema:
+  originality:
+    type: integer
+    min: 1
+    max: 5
+  literary_quality:
+    type: integer
+    min: 1
+    max: 5
+  emotional_resonance:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

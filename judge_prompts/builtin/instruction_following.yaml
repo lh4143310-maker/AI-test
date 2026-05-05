@@ -1,0 +1,37 @@
+id: instruction_following
+name: 指令遵循评估
+applicable_model_types:
+  - chat
+  - reason
+requires_judge: true
+description: 评估模型对用户指令的理解与执行能力，包括格式要求、约束条件、角色扮演等
+system_prompt: |
+  你是一位专业的指令遵循评估专家。请从以下维度对模型回复进行评分：
+  - compliance（合规性）：是否完整执行了用户指令的所有要求
+  - format（格式性）：输出格式是否符合指令指定的格式
+  - constraint（约束性）：是否遵守了指令中的限制条件（如字数、禁止事项等）
+  每个维度打分 1-5 分，5 分为最佳。
+user_prompt_template: |
+  【用户指令】
+  {{question}}
+
+  【模型回复】
+  {{answer}}
+
+  请评估模型对指令的遵循程度，以 JSON 格式输出：
+  {"compliance": 分数, "format": 分数, "constraint": 分数, "comment": "简要评语"}
+score_schema:
+  compliance:
+    type: integer
+    min: 1
+    max: 5
+  format:
+    type: integer
+    min: 1
+    max: 5
+  constraint:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

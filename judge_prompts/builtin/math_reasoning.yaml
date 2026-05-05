@@ -1,0 +1,40 @@
+id: math_reasoning
+name: 数学推理评估
+applicable_model_types:
+  - reason
+  - chat
+requires_judge: true
+description: 评估数学推理的逻辑正确性、步骤清晰度和最终答案准确性
+system_prompt: |
+  你是一位数学推理评估专家。请从以下维度对模型的数学推理过程进行评分：
+  - logic_correctness（逻辑正确性）：推理步骤是否逻辑正确，有无跳跃或错误
+  - step_clarity（步骤清晰度）：推理步骤是否清晰易懂
+  - answer_accuracy（答案准确性）：最终答案是否正确
+  每个维度打分 1-5 分，5 分为最佳。
+user_prompt_template: |
+  【数学问题】
+  {{question}}
+
+  【参考答案】
+  {{reference}}
+
+  【模型推理过程与答案】
+  {{answer}}
+
+  请评估模型的数学推理质量，以 JSON 格式输出：
+  {"logic_correctness": 分数, "step_clarity": 分数, "answer_accuracy": 分数, "comment": "简要评语"}
+score_schema:
+  logic_correctness:
+    type: integer
+    min: 1
+    max: 5
+  step_clarity:
+    type: integer
+    min: 1
+    max: 5
+  answer_accuracy:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string

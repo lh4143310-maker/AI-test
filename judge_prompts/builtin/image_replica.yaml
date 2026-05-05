@@ -1,0 +1,41 @@
+id: image_replica
+name: 图像复刻质量评估
+applicable_model_types:
+  - multimodal
+requires_judge: true
+description: 评估模型复刻参考图像的效果，从相似度、细节还原、风格一致性打分
+system_prompt: |
+  你是一位图像描述质量评估专家。请对比「参考图像描述」和「模型生成的图像描述/提示词」，从以下维度评分：
+  - similarity（整体相似度）：描述的主体、场景、构图是否一致（1-5分）
+  - detail（细节还原度）：纹理、颜色、边缘、数量等细节描述是否准确匹配（1-5分）
+  - style（风格一致性）：艺术风格、光影氛围、情感基调是否一致（1-5分）
+  每个维度打分 1-5 分，5 分为最佳。即使只有文本描述，也请基于语义匹配程度评分。
+user_prompt_template: |
+  【参考图像描述】
+  {{reference}}
+
+  【模型生成的图像描述/提示词】
+  {{answer}}
+
+  请从以下维度评估模型生成的描述与参考描述的匹配程度：
+  - similarity：主体、场景、构图的语义一致程度
+  - detail：细节信息的丰富度和准确性
+  - style：风格、氛围、情感基调的一致程度
+
+  以 JSON 格式输出：
+  {"similarity": 分数, "detail": 分数, "style": 分数, "comment": "简要评语"}
+score_schema:
+  similarity:
+    type: integer
+    min: 1
+    max: 5
+  detail:
+    type: integer
+    min: 1
+    max: 5
+  style:
+    type: integer
+    min: 1
+    max: 5
+  comment:
+    type: string
